@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+{% load thumbnail %}
+{% block title %}Галерея{% endblock %}
+{% block content %}
+<h1>Галерея</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4 mt-3">
+  {% for img in images %}
+  <div class="col">
+    <div class="card h-100">
+      <a href="{{ img.file.url }}" target="_blank">
+        {% thumbnail img.file "300x200" crop="center" as thumb %}
+          <img src="{{ thumb.url }}" class="card-img-top" alt="{{ img.title }}">
+        {% endthumbnail %}
+      </a>
+      <div class="card-body">
+        <h5 class="card-title">{{ img.title|default:"(без названия)" }}</h5>
+      </div>
+      <div class="card-footer text-center">
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_image' img.id %}">Удалить</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>Нет изображений</p>
+  {% endfor %}
+</div>
+{% endblock %}
